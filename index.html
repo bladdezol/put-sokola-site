@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="Направления информационной безопасности и документальный разбор цифрового вымогательства.">
+  <title>Путь Сокола — информационная безопасность</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar" id="top">
+    <div class="shell top-inner">
+      <a class="brand" href="#top"><span aria-hidden="true">◇</span> ПУТЬ СОКОЛА</a>
+      <nav aria-label="Основная навигация">
+        <a href="#paths">Направления</a>
+        <a href="dossier.html">Досье <span aria-hidden="true">↗</span></a>
+        <button class="music-toggle" id="music-toggle" type="button" aria-controls="soundtrack">Включить музыку</button>
+      </nav>
+    </div>
+  </header>
+  <audio id="soundtrack" src="assets/gats.mp3" autoplay loop preload="auto"></audio>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art"><img src="assets/castle.jpg" alt="Юный Гриффит смотрит на замок над скалами" fetchpriority="high"></div>
+      <div class="shell hero-inner">
+        <p class="eyebrow">Информационная безопасность</p>
+        <h1 id="hero-title">Путь<br>Сокола<span>.</span></h1>
+        <blockquote class="hero-quote">«Мечта может поддержать человека или заставить его страдать».</blockquote>
+        <p class="attribution">Гриффит · Berserk</p>
+        <a class="primary" href="#paths">Выбрать направление <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <section class="shell paths" id="paths" aria-labelledby="paths-title">
+      <div class="section-head">
+        <h2 id="paths-title">Направления</h2>
+      </div>
+      <div id="cards"></div>
+    </section>
+    <section class="shell featured" aria-labelledby="featured-title">
+      <div>
+        <p class="eyebrow">Досье · Шарлотт, США</p>
+        <h2 id="featured-title">Цифровое вымогательство</h2>
+        <p>Дело Кристофера Цулоса. Хронология расследования, сообщения федеральной прокуратуры и кадры, опубликованные СМИ.</p>
+      </div>
+      <div class="featured-action">
+        <a class="primary" href="dossier.html" aria-describedby="dossier-caption">Открыть досье <span aria-hidden="true">↗</span></a>
+        <p id="dossier-caption">о том насколько тяжела психологически может быть сфера ИБ</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell footer-inner">
+      <a class="brand" href="#top"><span aria-hidden="true">◇</span> ПУТЬ СОКОЛА</a>
+      <p>Фан-проект по манге Berserk Кэнтаро Миуры</p>
+      <a href="https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s01e10&amp;tv-show=berserk-anime-series-1997">Источник реплик ↗</a>
+    </div>
+  </footer>
+  <dialog id="scene" aria-labelledby="scene-title">
+    <button class="close" type="button" aria-label="Закрыть сцену">×</button>
+    <div class="scene-art">
+      <img id="scene-image" alt="Гриффит, кадр из манги Berserk">
+      <figure class="scene-quote">
+        <blockquote id="scene-quote"></blockquote>
+        <figcaption>Гриффит · Berserk</figcaption>
+        <a id="scene-source">Источник кадра ↗</a>
+      </figure>
+    </div>
+    <div class="scene-body">
+      <p class="eyebrow" id="scene-tag"></p>
+      <h2 id="scene-title"></h2>
+      <p id="scene-description"></p>
+      <h3>С чего начать</h3>
+      <ol id="scene-steps"></ol>
+      <button class="next" type="button">Следующее направление <span aria-hidden="true">→</span></button>
+    </div>
+  </dialog>
+</body>
+</html>
