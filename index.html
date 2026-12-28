@@ -57,6 +57,20 @@
       <a href="https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s01e10&amp;tv-show=berserk-anime-series-1997">Источник реплик ↗</a>
     </div>
   </footer>
+  <div class="shell feedback-entry">
+    <button class="primary" id="feedback-open" type="button" aria-haspopup="dialog">Обратная связь ↗</button>
+  </div>
+  <dialog id="feedback" aria-labelledby="feedback-title">
+    <form id="feedback-form" method="post" data-endpoint="https://formspree.io/f/mkjbygjk">
+      <button class="close" id="feedback-close" type="button" aria-label="Закрыть окно">×</button>
+      <h2 id="feedback-title">Обратная связь</h2>
+      <label>Имя <input name="name" autocomplete="name" maxlength="100"></label>
+      <label>Почта для ответа <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      <label>Сообщение <textarea name="message" rows="5" maxlength="3000" required></textarea></label>
+      <button class="primary" type="submit" disabled>Отправить</button>
+      <p id="feedback-status" role="status">Отправка пока не подключена.</p>
+    </form>
+  </dialog>
   <dialog id="scene" aria-labelledby="scene-title">
     <button class="close" type="button" aria-label="Закрыть сцену">×</button>
     <div class="scene-art">

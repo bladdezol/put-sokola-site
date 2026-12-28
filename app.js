@@ -1,4 +1,38 @@
 const soundtrack = document.querySelector('#soundtrack');
+const feedback = document.querySelector('#feedback');
+const feedbackForm = document.querySelector('#feedback-form');
+const feedbackStatus = document.querySelector('#feedback-status');
+const feedbackSubmit = feedbackForm.querySelector('[type="submit"]');
+const feedbackEndpoint = feedbackForm.dataset.endpoint.trim();
+
+document.querySelector('#feedback-open').addEventListener('click', () => feedback.showModal());
+document.querySelector('#feedback-close').addEventListener('click', () => feedback.close());
+if (/^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(feedbackEndpoint)) {
+  feedbackSubmit.disabled = false;
+  feedbackStatus.textContent = '';
+}
+
+feedbackForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (feedbackSubmit.disabled) return;
+  feedbackSubmit.disabled = true;
+  feedbackStatus.textContent = 'Отправляем…';
+  try {
+    const response = await fetch(feedbackEndpoint, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: new FormData(feedbackForm),
+    });
+    if (!response.ok) throw new Error('Submission rejected');
+    feedbackForm.reset();
+    feedbackStatus.textContent = 'Сообщение отправлено.';
+  } catch {
+    feedbackStatus.textContent = 'Не удалось отправить сообщение. Попробуйте ещё раз.';
+  } finally {
+    feedbackSubmit.disabled = false;
+  }
+});
+
 const musicToggle = document.querySelector('#music-toggle');
 
 function updateMusicButton() {

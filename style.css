@@ -83,6 +83,16 @@ footer p { margin: 0; }
 dialog { width: min(960px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 0; background: var(--panel); color: var(--text); border: 1px solid #575751; }
 dialog[open] { display: grid; grid-template-columns: 44% 56%; }
 dialog::backdrop { background: #030303df; backdrop-filter: blur(7px); }
+.feedback-entry { padding-block: 0 24px; }
+#feedback { width: min(480px, calc(100% - 32px)); }
+#feedback[open] { display: block; }
+#feedback-form { display: grid; gap: 14px; padding: 28px; }
+#feedback-title { margin: 0 32px 0 0; font-size: 1.65rem; }
+#feedback-form label { display: grid; gap: 6px; }
+#feedback-form input, #feedback-form textarea { width: 100%; padding: 9px; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); }
+#feedback-form textarea { resize: vertical; }
+#feedback-form button:disabled { opacity: .55; cursor: default; }
+#feedback-status { margin: 0; color: var(--muted); }
 body:has(dialog[open]) { overflow: hidden; }
 .close { position: absolute; z-index: 2; top: 10px; right: 10px; height: 40px; width: 40px; background: var(--bg); border: 1px solid var(--line); color: var(--text); font-size: 1.4rem; }
 .close:hover { border-color: var(--red); }
